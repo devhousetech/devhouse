@@ -36,7 +36,7 @@ export const services: Service[] = [
     turnaround: "Audit delivered within 7 days of kickoff, then an ongoing monthly cycle",
     featured: true,
     pricingNote:
-      "Billed as a monthly retainer per client site, $400/mo — white-labeled so agencies resell at a markup. Pairs with or upgrades any Technical SEO retainer.",
+      "Billed as a monthly retainer per client site, $500/mo — white-labeled so agencies resell at a markup. Pairs with or upgrades any Technical SEO retainer.",
     faqs: [
       {
         question: "What is GSO (Generative Engine Optimization)?",
