@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/layout/Section.astro"
+import ProcessStep from "../components/blocks/ProcessStep.astro"
+import CTABanner from "../components/blocks/CTABanner.astro"
+import { processPreview, processDetails } from "../content/process"
+import PageHeader from "../components/blocks/PageHeader.astro"
+---
+
+<BaseLayout
+  title="Our Process — How White-Label Web Builds Run"
+  description="Sprint-based project management, SOP-driven delivery, structured QA, and a 14-day standard turnaround. Here's exactly how a white-label web build runs from kickoff to delivery."
+  path="/process"
+>
+  <PageHeader
+    title="Process"
+    description=" This is the part most white-label partners don't show you. Here's
+        exactly how we run a project, start to finish."
+  />
+
+  <Section class="border-b border-border">
+    <h2
+      class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+    >
+      The four-step sprint
+    </h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        processPreview.map((step) => (
+          <ProcessStep
+            step={step.step}
+            title={step.title}
+            description={step.description}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section>
+    <h2
+      class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+    >
+      The details
+    </h2>
+    <div class="mt-10 grid gap-10 sm:grid-cols-2">
+      {
+        processDetails.map((detail) => (
+          <div class="border-t border-border pt-6">
+            <h3 class="font-display text-xl font-bold text-offwhite">
+              {detail.title}
+            </h3>
+            <p class="mt-3 text-sm sm:text-base text-silver leading-relaxed">
+              {detail.body}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <CTABanner
+    title="Want to see this in action?"
+    subtitle="Book a call and we'll walk you through how a real project moves through this process."
+  />
+</BaseLayout>

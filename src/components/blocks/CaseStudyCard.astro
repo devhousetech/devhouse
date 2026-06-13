@@ -1,0 +1,25 @@
+---
+import Card from "../ui/Card.astro";
+import Badge from "../ui/Badge.astro";
+import type { CaseStudy } from "../../content/caseStudies";
+
+export interface Props {
+  caseStudy: CaseStudy;
+}
+
+const { caseStudy } = Astro.props;
+---
+
+<Card as="article" class="flex flex-col h-full">
+  <Badge class="self-start">{caseStudy.niche}</Badge>
+  <h3 class="mt-4 font-display text-xl font-bold text-offwhite">{caseStudy.projectType}</h3>
+  <p class="mt-1 text-sm text-silver">Turnaround: {caseStudy.turnaround}</p>
+  <ul class="mt-4 flex flex-col gap-2">
+    {caseStudy.results.map((result) => (
+      <li class="flex items-start gap-2 text-sm text-silver-light leading-relaxed">
+        <span class="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-silver" aria-hidden="true"></span>
+        <span>{result}</span>
+      </li>
+    ))}
+  </ul>
+</Card>

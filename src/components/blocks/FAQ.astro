@@ -1,0 +1,12 @@
+---
+import Accordion from "../ui/Accordion.tsx";
+import type { FAQItem } from "../../content/faq";
+
+export interface Props {
+  items: FAQItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<Accordion items={items} client:visible />

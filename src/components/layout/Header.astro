@@ -1,0 +1,44 @@
+---
+import Container from "./Container.astro"
+import MobileNav from "./MobileNav.tsx"
+import Button from "../ui/Button.astro"
+import { nav, site } from "../../content/site"
+---
+
+<header
+  class="sticky top-0 z-30 border-b border-border bg-bg/80 backdrop-blur-md"
+  transition:persist
+  transition:name="site-header"
+>
+  <Container as="nav" class="flex h-20 items-center justify-between">
+    <a href="/" class="flex items-center">
+      <img
+        src="/logo.svg"
+        alt={site.name}
+        class="h-12 w-auto"
+        style="image-rendering: -webkit-optimize-contrast;"
+      />
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="font-body text-sm uppercase text-silver-light hover:text-offwhite transition-colors"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden md:block">
+      <Button href="/contact" variant="primary">Book a call</Button>
+    </div>
+
+    <MobileNav links={nav} client:load />
+  </Container>
+</header>

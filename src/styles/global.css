@@ -1,0 +1,122 @@
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Biennale Bold — self-hosted display font.                          */
+/* Drop the licensed font files into /public/fonts/ with these exact  */
+/* names (see README "Fonts" section). Falls back to a bold system    */
+/* sans stack until the files are added, so the build never breaks.   */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Biennale";
+  src: url("/fonts/Biennale_Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Brand colors */
+  --color-bg: #0c0d0f;
+  --color-card: #131416;
+  --color-offwhite: #EDEAE4;
+  --color-silver: #8A8C92;
+  --color-silver-light: #C4C6CC;
+  --color-muted: #6b6e76;
+  --color-border: #1e2023;
+
+  /* Fonts */
+  --font-display: "Biennale", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Container */
+  --breakpoint-3xl: 1600px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-offwhite);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-transform: uppercase;
+}
+
+::selection {
+  background-color: var(--color-silver-light);
+  color: var(--color-bg);
+}
+
+/* Visible focus ring for keyboard users, brand-consistent */
+:focus-visible {
+  outline: 2px solid var(--color-silver-light);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* Prevent text-selection cursor on non-form elements */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Re-enable normal text selection inside forms and editable fields */
+input,
+textarea,
+select,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Make sure links/buttons always show a pointer, not a text cursor */
+a,
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Page transitions (Astro ClientRouter)                               */
+/* A slightly slower, eased cross-fade between pages.                  */
+/* ------------------------------------------------------------------ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(root) {
+  animation-name: dh-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: dh-fade-in;
+}
+
+@keyframes dh-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dh-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

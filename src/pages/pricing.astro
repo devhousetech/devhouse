@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/layout/Section.astro"
+import PricingTable from "../components/blocks/PricingTable.astro"
+import Card from "../components/ui/Card.astro"
+import Button from "../components/ui/Button.astro"
+import JsonLd from "../components/seo/JsonLd.astro"
+import { projectPricing, monthlyPlans } from "../content/pricing"
+import { site } from "../content/site"
+import PageHeader from "../components/blocks/PageHeader.astro"
+
+const projectSchemas = projectPricing.map((tier) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: tier.name,
+  description: tier.description,
+  provider: { "@type": "Organization", name: site.name, url: site.url },
+  offers: {
+    "@type": "Offer",
+    price: tier.price,
+    priceCurrency: "USD",
+  },
+}))
+
+const planSchemas = monthlyPlans.map((plan) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: plan.name,
+  description: plan.description,
+  provider: { "@type": "Organization", name: site.name, url: site.url },
+  offers: {
+    "@type": "Offer",
+    price: plan.price,
+    priceCurrency: "USD",
+    billingDuration: "P1M",
+  },
+}))
+---
+
+<BaseLayout
+  title="Pricing — Flat-Rate White-Label Web Development"
+  description="Flat per-project pricing for landing pages, standard sites, and premium builds, plus monthly partner plans for agencies with steady deal flow."
+  path="/pricing"
+>
+  <PageHeader
+    title="Pricing"
+    description=" Flat rates for individual projects. Monthly plans for agencies that need
+        a standing build queue."
+  />
+
+  <Section class="border-b border-border">
+    <h2
+      class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+    >
+      Per-Project Builds
+    </h2>
+    <p class="mt-3 max-w-xl text-base text-silver leading-relaxed">
+      One project, one flat price. Confirmed before we start, no surprises at
+      delivery.
+    </p>
+    <div class="mt-10">
+      <PricingTable tiers={projectPricing} />
+    </div>
+    <p class="mt-6 text-sm text-muted">
+      Volume pricing available for 3+ projects/month.
+    </p>
+  </Section>
+
+  <Section>
+    <h2
+      class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+    >
+      For agencies with steady deal flow.
+    </h2>
+    <p class="mt-3 max-w-xl text-base text-silver leading-relaxed">
+      Monthly Partner Plans
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {
+        monthlyPlans.map((plan) => (
+          <Card as="article" class="flex flex-col h-full">
+            <h3 class="font-display text-xl font-bold text-offwhite">
+              {plan.name}
+            </h3>
+            <p class="mt-2 text-sm text-silver leading-relaxed">
+              {plan.description}
+            </p>
+            <p class="mt-6 font-display text-4xl font-bold text-offwhite">
+              {plan.price}
+              <span class="text-lg font-medium text-silver">
+                {plan.priceUnit}
+              </span>
+            </p>
+
+            <ul class="mt-6 flex flex-col gap-2 flex-grow">
+              {plan.included.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-silver-light leading-relaxed">
+                  <span
+                    class="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-silver"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p class="mt-6 border-t border-border pt-4 text-sm text-muted">
+              {plan.note}
+            </p>
+
+            <Button href="/contact" variant="secondary" class="mt-6 w-full">
+              {plan.cta}
+            </Button>
+          </Card>
+        ))
+      }
+    </div>
+
+    <p
+      class="mt-10 max-w-2xl font-display text-xl sm:text-2xl font-bold tracking-tight text-offwhite"
+    >
+      Every build can roll into a Care plan — your clients stay maintained, you
+      keep the relationship.
+    </p>
+  </Section>
+
+  {projectSchemas.map((schema) => <JsonLd data={schema} />)}
+  {planSchemas.map((schema) => <JsonLd data={schema} />)}
+</BaseLayout>

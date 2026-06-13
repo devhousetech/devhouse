@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/layout/Section.astro"
+import CaseStudyCard from "../components/blocks/CaseStudyCard.astro"
+import CTABanner from "../components/blocks/CTABanner.astro"
+import { caseStudies } from "../content/caseStudies"
+import PageHeader from "../components/blocks/PageHeader.astro"
+---
+
+<BaseLayout
+  title="Our Work — White-Label Web Development Case Studies"
+  description="A look at recent white-label web development projects: Webflow rebuilds, landing page sprints, IDX integrations, and technical SEO work. Client names withheld by design."
+  path="/work"
+>
+  <PageHeader
+    title="Work"
+    description="No client names — that's the point. Everything we build ships under your
+        brand, so our case studies focus on the work itself: what it was, how
+        long it took, and what changed."
+  />
+
+  <Section>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {caseStudies.map((caseStudy) => <CaseStudyCard caseStudy={caseStudy} />)}
+    </div>
+  </Section>
+
+  <CTABanner
+    title="Want to see something closer to your project?"
+    subtitle="Tell us what you're working on and we'll walk through a comparable example on a call."
+  />
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import Container from "../layout/Container.astro"
+import Button from "../ui/Button.astro"
+
+export interface Props {
+  title?: string
+  subtitle?: string
+}
+
+const {
+  title = "Ready to offload your build queue?",
+  subtitle = "Book a call and tell us what you're working on. We'll tell you honestly whether we're a fit.",
+} = Astro.props
+---
+
+<div class="border-t border-border">
+  <Container
+    class="flex flex-col items-center text-center gap-6 py-16 sm:py-24"
+  >
+    <h2
+      class="max-w-2xl font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+    >
+      {title}
+    </h2>
+    <p class="max-w-xl text-base sm:text-lg text-silver-light leading-relaxed">
+      {subtitle}
+    </p>
+    <Button href="/contact" variant="primary">Book a call</Button>
+  </Container>
+</div>

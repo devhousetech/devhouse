@@ -1,0 +1,54 @@
+---
+import Card from "../ui/Card.astro";
+import Button from "../ui/Button.astro";
+import Badge from "../ui/Badge.astro";
+import type { PricingTier } from "../../content/pricing";
+
+export interface Props {
+  tiers: PricingTier[];
+}
+
+const { tiers } = Astro.props;
+---
+
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {tiers.map((tier) => (
+    <Card
+      as="article"
+      class:list={[
+        "flex flex-col h-full",
+        tier.featured ? "border-silver" : "",
+      ]}
+    >
+      {tier.featured && <Badge class="self-start mb-4">Most popular</Badge>}
+      <h3 class="font-display text-xl font-bold text-offwhite">{tier.name}</h3>
+      <p class="mt-2 text-sm text-silver leading-relaxed">{tier.description}</p>
+      <p class="mt-6 font-display text-4xl font-bold text-offwhite">{tier.price}</p>
+      <p class="mt-1 text-sm text-silver">flat</p>
+
+      <ul class="mt-6 flex flex-col gap-2 flex-grow">
+        {tier.included.map((item) => (
+          <li class="flex items-start gap-2 text-sm text-silver-light leading-relaxed">
+            <span class="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-silver" aria-hidden="true"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-4 text-sm">
+        <div>
+          <dt class="text-muted">Turnaround</dt>
+          <dd class="mt-1 text-silver-light">{tier.turnaround}</dd>
+        </div>
+        <div>
+          <dt class="text-muted">Revisions</dt>
+          <dd class="mt-1 text-silver-light">{tier.revisions}</dd>
+        </div>
+      </dl>
+
+      <Button href="/contact" variant={tier.featured ? "primary" : "secondary"} class="mt-6 w-full">
+        {tier.cta}
+      </Button>
+    </Card>
+  ))}
+</div>

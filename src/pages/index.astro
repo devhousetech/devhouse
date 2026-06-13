@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/layout/Section.astro"
+import Hero from "../components/blocks/Hero.astro"
+import LogoStrip from "../components/blocks/LogoStrip.astro"
+import ProblemCard from "../components/blocks/ProblemCard.astro"
+import ServiceCard from "../components/blocks/ServiceCard.astro"
+import ProcessStep from "../components/blocks/ProcessStep.astro"
+import FAQ from "../components/blocks/FAQ.astro"
+import CTABanner from "../components/blocks/CTABanner.astro"
+import Button from "../components/ui/Button.astro"
+import JsonLd from "../components/seo/JsonLd.astro"
+import { services } from "../content/services"
+import { processPreview } from "../content/process"
+import { faq } from "../content/faq"
+
+const problems = [
+  {
+    title: "Turning down web work",
+    description:
+      "Clients ask for sites and you say yes to the relationship, then scramble to figure out who actually builds it.",
+  },
+  {
+    title: "Missed deadlines from freelancers",
+    description:
+      "One contractor goes quiet mid-project and now you're the one explaining the delay to your client.",
+  },
+  {
+    title: "No in-house dev team",
+    description:
+      "Hiring developers is expensive and slow. Most agencies don't have enough build volume to justify it.",
+  },
+]
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+}
+---
+
+<BaseLayout
+  title="White-Label Web Development for Agencies"
+  description="DevHouse is a white-label web development partner for US marketing agencies. We build Webflow, WordPress, and custom sites under your brand."
+  path="/"
+>
+  <Hero />
+  <LogoStrip />
+
+  <Section>
+    <h2
+      class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite max-w-2xl"
+    >
+      You're not the only one running into this.
+    </h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {
+        problems.map((problem) => (
+          <ProblemCard
+            title={problem.title}
+            description={problem.description}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section class="border-t border-border">
+    <div class="flex flex-col gap-4 max-w-2xl">
+      <h2
+        class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+      >
+        What we build
+      </h2>
+      <p class="text-base sm:text-lg text-silver leading-relaxed">
+        Six services, one team, one quality bar.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </Section>
+
+  <Section class="border-t border-border">
+    <div class="flex flex-col gap-4 max-w-2xl">
+      <h2
+        class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+      >
+        How a project runs
+      </h2>
+      <p class="text-base sm:text-lg text-silver leading-relaxed">
+        14-day standard turnaround, start to finish.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        processPreview.map((step) => (
+          <ProcessStep
+            step={step.step}
+            title={step.title}
+            description={step.description}
+          />
+        ))
+      }
+    </div>
+    <div class="mt-10">
+      <Button href="/process" variant="secondary">See the full process</Button>
+    </div>
+  </Section>
+
+  <Section class="border-t border-border">
+    <div
+      class="flex flex-col items-center text-center gap-6 rounded-md border border-border bg-card p-8 sm:p-12"
+    >
+      <h2
+        class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+      >
+        Flat per-project pricing from $500.
+      </h2>
+      <p class="max-w-xl text-base sm:text-lg text-silver leading-relaxed">
+        No hourly billing, no scope surprises. Pick a package, confirm the
+        timeline, and we get to work.
+      </p>
+      <Button href="/pricing" variant="primary">See pricing</Button>
+    </div>
+  </Section>
+
+  <Section class="border-t border-border">
+    <div class="max-w-2xl">
+      <h2
+        class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite"
+      >
+        Frequently asked
+      </h2>
+      <p class="mt-4 text-base text-silver leading-relaxed">
+        The questions agencies ask before their first project.
+      </p>
+    </div>
+    <div class="mt-10">
+      <FAQ items={faq} />
+    </div>
+  </Section>
+
+  <CTABanner />
+  <JsonLd data={faqSchema} />
+</BaseLayout>

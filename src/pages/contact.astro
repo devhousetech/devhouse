@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/layout/Section.astro"
+import ContactForm from "../components/blocks/ContactForm.tsx"
+import { site } from "../content/site"
+import PageHeader from "../components/blocks/PageHeader.astro"
+import Button from "../components/ui/Button.astro"
+---
+
+<BaseLayout
+  title="Contact — Book a Call"
+  description="Get in touch with DevHouse to discuss white-label web development for your agency. Tell us about your project and we'll follow up within one business day."
+  path="/contact"
+>
+  <PageHeader
+    title="Contact"
+    description="Tell us about your project. We'll follow up within one business day —
+        and we'll tell you honestly if we're not the right fit."
+  />
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2">
+      <ContactForm client:load />
+
+      <div class="flex flex-col gap-8">
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-wider text-muted">
+            Book directly
+          </h2>
+          <div
+            class="mt-4 rounded-md border border-border bg-card p-6 flex flex-col gap-4"
+          >
+            <p class="text-sm text-silver leading-relaxed">
+              Prefer to pick a time yourself? Open the calendar in a new tab and
+              book a 30-minute call directly.
+            </p>
+            <Button
+              href="https://calendly.com/michael-devhousetech/30min"
+              variant="primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open calendar
+            </Button>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <h2 class="text-xs font-medium uppercase tracking-wider text-muted">
+            Or email directly
+          </h2>
+          <p class="mt-4 text-base text-silver-light">
+            <a
+              href={`mailto:${site.email}`}
+              class="hover:text-offwhite transition-colors"
+            >
+              {site.email}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

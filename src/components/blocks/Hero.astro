@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets"
+import Container from "../layout/Container.astro"
+import Button from "../ui/Button.astro"
+import heroPhone from "../../assets/hero-phone.webp"
+---
+
+<div class="border-b border-border">
+  <Container
+    class="grid items-center gap-12 py-24 sm:py-32 lg:py-40 lg:grid-cols-2 lg:gap-16"
+  >
+    <div class="flex flex-col items-start gap-8">
+      <h1
+        class="max-w-3xl font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-offwhite"
+      >
+        Your brand. Our build.
+      </h1>
+      <p class="max-w-xl text-lg sm:text-xl text-silver-light leading-relaxed">
+        White-label web development for agencies that sell more than they can
+        deliver.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <Button href="/contact" variant="primary">Book a call</Button>
+        <Button href="/work" variant="secondary">See our work</Button>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex justify-center">
+      <Image
+        src={heroPhone}
+        alt="DevHouse interactive neighborhood map shown on a mobile phone"
+        width={1080}
+        height={1350}
+        class="h-auto w-full max-w-md"
+        loading="eager"
+      />
+    </div>
+  </Container>
+</div>

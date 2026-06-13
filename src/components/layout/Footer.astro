@@ -1,0 +1,82 @@
+---
+import Container from "./Container.astro"
+import { site, footerLinks } from "../../content/site"
+
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t border-border">
+  <Container class="py-12 sm:py-16">
+    <div class="flex flex-col gap-12 sm:flex-row sm:justify-between">
+      <div class="max-w-sm">
+        <a href="/" class="flex items-center">
+          <img
+            src="/logo.svg"
+            alt={site.name}
+            class="h-12 w-auto"
+            style="image-rendering: -webkit-optimize-contrast;"
+          />
+        </a>
+        <p class="mt-4 text-sm text-silver leading-relaxed">
+          {site.description}
+        </p>
+      </div>
+
+      <div class="flex gap-12">
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-wider text-muted">
+            Company
+          </h2>
+          <ul class="mt-4 flex flex-col gap-3 uppercase">
+            {
+              footerLinks.company.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-sm text-silver-light hover:text-offwhite transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-wider text-muted">
+            Legal
+          </h2>
+          <ul class="mt-4 flex flex-col gap-3 uppercase">
+            {
+              footerLinks.legal.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-sm text-silver-light hover:text-offwhite transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 text-sm text-silver-light">
+            <a
+              href={`mailto:${site.email}`}
+              class="hover:text-offwhite transition-colors"
+            >
+              {site.email}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-border pt-6">
+      <p class="text-xs text-muted">
+        &copy; {year}
+        {site.name}. All rights reserved.
+      </p>
+    </div>
+  </Container>
+</footer>

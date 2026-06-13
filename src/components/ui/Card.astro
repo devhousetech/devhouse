@@ -1,0 +1,17 @@
+---
+export interface Props {
+  class?: string;
+  as?: "div" | "article" | "li";
+}
+
+const { class: className, as: Tag = "div" } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "rounded-md border border-border bg-card p-6 sm:p-8",
+    className,
+  ]}
+>
+  <slot />
+</Tag>

@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/layout/Section.astro"
+import CTABanner from "../components/blocks/CTABanner.astro"
+import Badge from "../components/ui/Badge.astro"
+import JsonLd from "../components/seo/JsonLd.astro"
+import { services } from "../content/services"
+import { site } from "../content/site"
+import PageHeader from "../components/blocks/PageHeader.astro"
+
+const serviceSchemas = services.map((service) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: service.title,
+  description: service.description,
+  provider: {
+    "@type": "Organization",
+    name: site.name,
+    url: site.url,
+  },
+  areaServed: "US",
+}))
+
+const faqSchemas = services
+  .filter((service) => service.faqs && service.faqs.length > 0)
+  .map((service) => ({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: service.faqs!.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  }))
+---
+
+<BaseLayout
+  title="Services — White-Label GSO, Webflow, WordPress, IDX & SEO"
+  description="White-label AI search optimization (GEO), Webflow development, WordPress development, landing pages, technical SEO, interactive SVG real estate maps, and IDX integration — all delivered under your brand."
+  path="/services"
+>
+  <PageHeader
+    title="Services"
+    description="Six services. Same team, same SOPs, same quality bar on every project."
+  />
+
+  {
+    services.map((service, index) => (
+      <Section
+        id={service.id}
+        class={index !== services.length - 1 ? "border-b border-border" : ""}
+      >
+        <div class="flex flex-col gap-10">
+          <div>
+            {service.featured && <Badge class="mb-4">New</Badge>}
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite">
+              {service.title}
+            </h2>
+            <p class="mt-4 text-base text-silver leading-relaxed">
+              {service.description}
+            </p>
+            <p class="mt-6 text-sm text-muted uppercase">
+              Typical turnaround:{" "}
+              <span class="text-silver-light">{service.turnaround}</span>
+            </p>
+            {service.pricingNote && (
+              <p class="mt-3 text-sm text-muted">
+                Pricing:{" "}
+                <span class="text-silver-light">{service.pricingNote}</span>
+              </p>
+            )}
+          </div>
+
+          <h3 class="text-xs font-medium uppercase tracking-wider text-muted">
+            What's included
+          </h3>
+          <ul class="mt-0 flex flex-col gap-3">
+            {service.included.map((item) => (
+              <li class="flex items-center gap-2 text-sm sm:text-base text-silver-light leading-relaxed">
+                <span
+                  class="h-1 w-1 flex-shrink-0 rounded-full bg-silver"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          {service.faqs && service.faqs.length > 0 && (
+            <div class="mt-10 flex flex-col gap-6">
+              <h3 class="text-xs font-medium uppercase tracking-wider text-muted">
+                Frequently asked
+              </h3>
+              {service.faqs.map((item) => (
+                <div class="border-t border-border pt-4">
+                  <h4 class="font-display text-base sm:text-lg font-bold text-offwhite">
+                    {item.question}
+                  </h4>
+                  <p class="mt-2 text-sm sm:text-base text-silver leading-relaxed">
+                    {item.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </Section>
+    ))
+  }
+
+  <CTABanner
+    title="Not sure which service fits?"
+    subtitle="Tell us what your client needs. We'll scope it and tell you what it actually takes."
+  />
+
+  {serviceSchemas.map((schema) => <JsonLd data={schema} />)}
+  {faqSchemas.map((schema) => <JsonLd data={schema} />)}
+</BaseLayout>

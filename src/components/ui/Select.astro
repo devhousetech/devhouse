@@ -1,0 +1,35 @@
+---
+export interface Option {
+  value: string;
+  label: string;
+}
+
+export interface Props {
+  label: string;
+  name: string;
+  options: Option[];
+  class?: string;
+  required?: boolean;
+}
+
+const { label, name, options, class: className, required } = Astro.props;
+---
+
+<div class="flex flex-col gap-2">
+  <label for={name} class="text-sm font-medium text-silver-light">
+    {label}
+  </label>
+  <select
+    id={name}
+    name={name}
+    required={required}
+    class:list={[
+      "rounded-sm border border-border bg-card px-4 py-3 text-offwhite focus:border-silver focus:outline-none appearance-none",
+      className,
+    ]}
+  >
+    {options.map((opt) => (
+      <option value={opt.value}>{opt.label}</option>
+    ))}
+  </select>
+</div>
