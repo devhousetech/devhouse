@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import Section from "../../components/layout/Section.astro"
+import Container from "../../components/layout/Container.astro"
+import { getCollection, render } from "astro:content"
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft)
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+
+const formattedDate = post.data.publishDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+})
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  path={`/blog/${post.id}`}
+>
+  <div class="border-b border-border">
+    <Container
+      class="flex flex-col items-start text-left gap-4 px-4 sm:px-8 py-16 sm:py-24"
+    >
+      <div
+        class="max-w-4xl mx-auto flex flex-col items-center text-center gap-4"
+      >
+        <p class="text-xs uppercase tracking-wider text-muted">
+          {formattedDate} &middot; {post.data.author}
+        </p>
+        <h1
+          class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-offwhite"
+        >
+          {post.data.title}
+        </h1>
+        <p class="text-lg text-silver-light leading-relaxed">
+          {post.data.description}
+        </p>
+      </div>
+    </Container>
+  </div>
+
+  <Section>
+    <Container
+      class="prose-content max-w-2xl text-silver-light leading-relaxed"
+    >
+      <Content />
+    </Container>
+  </Section>
+</BaseLayout>
